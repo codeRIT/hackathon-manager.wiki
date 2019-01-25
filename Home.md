@@ -4,7 +4,8 @@
 
 Guides to get you started:
 
-* Timeline of a hackathon
+* [Timeline of a hackathon](https://github.com/codeRIT/hackathon_manager/wiki#timeline-of-a-hackathon)
+* [Busses](https://github.com/codeRIT/hackathon_manager/wiki/Busses)
 * *More to come...*
 
 ## Timeline of a hackathon
