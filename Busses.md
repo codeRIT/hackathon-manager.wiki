@@ -1,5 +1,13 @@
 HackathonManager enables you to facilitate bus sign-ups for attendees during the RSVP process.
 
+## Attendee sign-ups
+
+**Attendees can sign up for any available bus list.** This is presented to them during the RSVP process.
+
+By signing up, they reserve one spot on the bus. If a bus fills up, no more attendees will be able to sign up for that bus.
+
+![Screenshot from attendee perspective for signing up for a bus](https://uc4147ba334917fee4ae57a2c4d3.previews.dropboxusercontent.com/p/thumb/AAUnCRfBb283VhF8VZLsAXS7c8PDamPvRGNWqdfufuD1SIMXjJ_3BXVetnhCjnk8mt17c-1ByJPWFB878bv94eyCGNZXkGtHqBoB7Z9wonnwfTumQRqzN_hEdVyAlC2DU_KBOHQykauq-YPlLR8PtcWVqImoh_gDIEaR91Jc9Lc1PtLL1sk9RCRKX2E1uz6S3tnCpeo6SGOPllTKla9nC2CR-T_25PZTRCuTdtw2ExRMek5HSzid7N5YlKCQnyiiFOQtGHN-vndCoaRdJ6BDIzzxp-gjidxfTdJF54j_f3E8gVFmqK68inFNBvro5Vwd8ipYvtJo0vxEolfHMYif85rQvaCrRDLjzAJKOXNw7p-8Dw/p.png)
+
 ## Bus Captains
 
 Passengers can volunteer to be a captain when signing up for a bus.
