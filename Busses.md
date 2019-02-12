@@ -28,3 +28,11 @@ You'll see the option to promote a passenger to being a bus captain, as well as 
 * The new captain will receive an email notification ([this is the default template](https://github.com/codeRIT/hackathon_manager/blob/master/app/views/mailer/bus_captain_confirmation_email.html.erb))
 
 ![Screenshot of bus list detail with links to promote bus captains ](https://uc628f57e931f35c766bce9025c9.previews.dropboxusercontent.com/p/thumb/AAVs-SV9GSWwZfFRqGSpLmgTaM2Mp8gcLql2H4iQP25rSzMG-fmDCMrhVc-KhD0Dewny1ah8-oUGmGuIHYbxpS5KbKvVSYoo28yj8BtCMQhnBTyhhGeWmydjVdGJWlguPGokaUrEJr6nBJwZTnELYPsOSVWG_A5kaPV0IIdTI_Lu7hhZjJ7oVe-cqYf-Ulry4diMcpKMcsAEAtzGtBHGfpIW5Fo66Vmc6oueMaC_ZqEPoarcPKgTSVdqzeI53TeWv4orkKM_BQ88ycd-w7bMmGtyUkVvYs6An60HXDUmAUmcALLWk5EoXYRYa3iRXMyfb0Hxy7RXQHmIgWklsdQpZ09v6MPufa_2scP2ZD2-YvXm9A/p.png?size=2048x1536&size_mode=3)
+
+### Boarding flow for bus captains
+
+The day of your hackathon, bus captains will need to know who is allowed on the bus, and mark those that have boarded.
+
+Bus captains should open https://your-hackathon.com/bus_list and sign in. From there, they can view the entire list of passengers.
+
+Tapping/clicking on the checkbox next to each name will mark that passenger as boarded/not boarded. 
