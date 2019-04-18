@@ -32,20 +32,8 @@ Where `[environment-variables]` is a list of all environment variables:
 BUILDPACK_URL=https://github.com/heroku/heroku-buildpack-ruby.git \
 DOKKU_DEPLOY_HOOKS_PREFIX=/app \
 ENVIRONMENT="production" \
-
-# Generic environment variables
-SECRET_KEY_BASE="" \
-DEVISE_SECRET_KEY="" \
-DEVISE_SECRET_KEY="" \
-AWS_BUCKET="" \
-AWS_ACCESS_KEY_ID="" \
-AWS_SECRET_ACCESS_KEY="" \
-AWS_REGION="" \
-ROLLBAR_ACCESS_TOKEN="" \
-SPARKPOST_API_KEY="" \
+# ...remaining general environment variables...
 ```
-
-`SECRET_KEY_BASE` and `DEVISE_SECRET_KEY` (above) must be set to run a deploy. You can generate secrets via `bundle exec rake secret`. This "secret" is a 64-byte hexadecimal string (128 characters). You could also generate this with `head -c 64 /dev/urandom | xxd -ps -c 128` if you are on a standard Linux distribution.
 
 Once all configuration is set, add Dokku as a remote & run an initial deploy.
 
@@ -136,47 +124,4 @@ In order to support groupdate, timezone tables must be created.
 
 ```bash
 mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u $OPENSHIFT_MYSQL_DB_USERNAME -p mysql
-```
-
-## Environment Variables
-
-Various services require environment variables to operate. These variables are set via Dokku's `dokku config:set ` tool.
-
-### Resumes
-
-Resumes are stored locally in development and on AWS in production.
-
-### E-mail
-
-Currently, emails are queued via Sidekiq and then sent by Sparkpost's servers.
-
-Create a Sparkpost API key with **Transmissions: Read/Write** and **Message Events: Read-only** permissions, limited to the production server's IP address. SMTP is _not_ required, as email is sent over the Sparkpost API rather than SMTP.
-
-```bash
-SPARKPOST_API_KEY=""
-```
-
-### Rollbar
-
-Rollbar captures and notifies of errors in production, and requires a server-side access token.
-
-```bash
-ROLLBAR_ACCESS_TOKEN=""
-```
-
-### My MLH
-
-My MLH provides us authentication & initial application information.
-
-```bash
-MLH_KEY=""
-MLH_SECRET=""
-```
-
-### Skylight
-
-Skylight provides detailed performance analytics for the app, if you chose to use it.
-
-```bash
-SKYLIGHT_AUTHENTICATION=""
 ```
