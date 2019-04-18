@@ -35,6 +35,8 @@ ENVIRONMENT="production" \
 # ...remaining general environment variables...
 ```
 
+**See [Environment Variables](https://github.com/codeRIT/hackathon_manager/wiki/Environment-Variables) for all required environment variables**
+
 Once all configuration is set, add Dokku as a remote & run an initial deploy.
 
 ### Initial deploy
