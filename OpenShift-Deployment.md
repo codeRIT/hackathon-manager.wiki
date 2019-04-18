@@ -9,11 +9,7 @@ Each should share a common secret, containing all relevant environment variables
 * `RAILS_ENV=production`
 * `DATABASE_URL=mysql2://username:password@mysql:3306/database`
 * `REDIS_URL=redis://:password@redis:6379/`
-* `HM_DOMAIN_NAME=apply.example.com`
-* `SECRET_KEY_BASE=(long, random value)`
-* `DEVISE_SECRET_KEY=(long, random value)`
-* `SPARKPOST_API_KEY=...`
-* `...`
+* All remaining environment variables from [Environment Variables](https://github.com/codeRIT/hackathon_manager/wiki/Environment-Variables)
 
 ## MySQL Deployment
 
