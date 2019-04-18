@@ -1,3 +1,24 @@
+Three deployments should be made:
+
+* HackathonManager (seen below)
+* MySQL
+* Redis
+
+Each should share a common secret, containing all relevant environment variables:
+
+* `RAILS_ENV=production`
+* `DATABASE_URL=mysql2://username:password@mysql:3306/database`
+* `REDIS_URL=redis://:password@redis:6379/`
+* `HM_DOMAIN_NAME=apply.example.com`
+* `SECRET_KEY_BASE=(long, random value)`
+* `DEVISE_SECRET_KEY=(long, random value)`
+* `SPARKPOST_API_KEY=...`
+* `...`
+
+### HackathonManager Deployment
+
+This consists of a pod with two containers: `web` and `sidekiq`. Both use the same built image; sidekiq runs with a custom command.
+
 ```yaml
 apiVersion: apps.openshift.io/v1
 kind: DeploymentConfig
