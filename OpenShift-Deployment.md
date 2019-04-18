@@ -15,6 +15,21 @@ Each should share a common secret, containing all relevant environment variables
 * `SPARKPOST_API_KEY=...`
 * `...`
 
+### MySQL Deployment
+
+1. Set up a MySQL deployment from the standard OpenShift catalog.
+2. Copy the username/password/port/host/database name to the relevant parts of `DATABSE_URL` in the shared secret config
+3. Open a terminal in the MySQL pod container and run the following command:
+
+```bash
+mysql_tzinfo_to_sql /usr/share/zoneinfo | mysql -u root mysql
+```
+
+### Redis Deployment
+
+1. Set up a Redis deployment from the standard OpenShift catalog.
+2. Copy the password/port/host to the relevant parts of `REDIS_URL` in the shared secret config
+
 ### HackathonManager Deployment
 
 This consists of a pod with two containers: `web` and `sidekiq`. Both use the same built image; sidekiq runs with a custom command.
