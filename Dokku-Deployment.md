@@ -65,6 +65,21 @@ dokku checks:enable hm web
 dokku run hm bin/rails db:seed
 ```
 
+### Domain setup
+
+1. Set up a new DNS record, either by:
+   * CNAME record `apply.your-hackathon.com` to point to `hm.your-dokku-server.com`
+   * A (and AAAA if you have IPv6) record `apply.your-hackathon.com` to point to your server's IP Address
+2. Attach the domain to the app
+```bash
+dokku domains:add hm apply.your-hackathon.com
+```
+3. Setup HTTPS with Let's Encrypt
+```bash
+dokku config:set --no-restart hm DOKKU_LETSENCRYPT_EMAIL=your-email@example.com
+dokku letsencrypt hm
+```
+
 ### Validating initial deploy
 
 * Deploy should succeed without any red flags in the build log
