@@ -6,6 +6,8 @@ Various services require environment variables to operate.
 SECRET_KEY_BASE="<randomly generated string>"
 DEVISE_SECRET_KEY="<randomly generated string>"
 HM_DOMAIN_NAME="apply.example.com"
+MLH_KEY="my-mlh-application-id"
+MLH_SECRET="my-mlh-secret"
 AWS_BUCKET="my-example-bucket"
 AWS_ACCESS_KEY_ID="<AWS access key ID>"
 AWS_SECRET_ACCESS_KEY="<AWS secret key>"
