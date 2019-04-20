@@ -16,7 +16,6 @@ Currently used and required Dokku plugins (other than the defaults):
 
 ```bash
 dokku apps:create hm
-dokku config:set hm MYSQL_DATABASE_SCHEME=mysql2
 dokku mysql:create hm
 dokku mysql:link hm hm
 dokku redis:create hm
