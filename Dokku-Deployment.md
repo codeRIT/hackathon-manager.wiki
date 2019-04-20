@@ -85,7 +85,17 @@ dokku letsencrypt hm
 * Deploy should succeed without any red flags in the build log
 * Should be able to submit an application on the website & receive an immediate confirmation email
 
-If everything works, verify any configs for Travis (web UI and `.travis.yml`) and do a test deploy via Travis.
+### Promote account to admin
+
+```bash
+dokku enter hm web
+# Wait for a bash shell to start...
+$ bin/rails c
+# Wait for the Rails console to start...
+User.find_by(email: "your-email@example.com").update_attribute(:role, :admin)
+exit
+exit
+```
 
 ## Nginx Config
 
