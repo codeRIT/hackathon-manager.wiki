@@ -52,7 +52,7 @@ Then, do a local deploy to Dokku:
 # Run this on your LOCAL machine, NOT on the server
 git clone git git@github.com:codeRIT/hackathon_manager
 cd hackathon_manager
-git add remote dokku dokku@your-host.example.com:hm
+git remote add dokku dokku@your-host.example.com:hm
 git push dokku master
 ```
 
