@@ -128,18 +128,6 @@ Create `upload.conf` with the following:
 client_max_body_size 2M;
 ```
 
-### Gallery
-
-To do things like redirect `/gallery` to `/gallery/`, an nginx rule is needed.
-
-Create a `rewrites.conf` with the following:
-
-```
-rewrite ^/gallery?$ http://$host/gallery/ permanent;
-```
-
-Don't forget to restart nginx after both of these files have been added: `dokku nginx:build-config hm`
-
 ## MySQL
 
 ### MySQL Timezone Tables (Groupdate)
