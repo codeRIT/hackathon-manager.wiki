@@ -64,6 +64,12 @@ ROLLBAR_ACCESS_TOKEN=""
 
 My MLH provides us authentication & initial application information.
 
+1. Create an account at https://my.mlh.io
+2. Click "My Apps" in the top navbar
+3. Click "Create new app"
+4. Fill out the app name & logo
+5. For "Redirect URI", fill in https://apply.your-hackathon.com/users/auth/mlh/callback
+
 ```bash
 MLH_KEY=""
 MLH_SECRET=""
