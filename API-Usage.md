@@ -1,12 +1,10 @@
 Almost all of the functionality exposed to users can also be accessed as an API with OAuth credentials. This includes both public- and management-facing functionality.
 
-## Endpoints and response types
-
 **Please note:** HackathonManager's primary audience is the web interface. 
 
 While functionality may co-exist for both browser and API usage, API-style support might be a little rough around some edges. If you stumble upon something that works a little different than usual (e.g. returns HTML instead of JSON), open an issue and we can figure it out.
 
-### Endpoints
+## Endpoints
 
 Endpoints are shared with regular page controllers for browser-style functionality. This leverages Ruby on Rails routing (for a deep dive, see [Rails Routing from the Outside In](https://guides.rubyonrails.org/routing.html)). 
 
@@ -24,6 +22,8 @@ For example:
 * Delete tag: `DELETE https://apply.brickhack.io/manage/trackable_tags/1.json`
 
 For a full list of endpoints, run `bin/rails routes` locally. This utility, provided by Ruby on Rails, lists all possible paths you can route too (along with their respective HTTP method). 
+
+**Note: datatable endpoints** are highly coupled to [Datatables](https://datatables.net) functionality and are not easy to use.
 
 Example for questionnaire management endpoints:
 
@@ -48,11 +48,20 @@ Example for questionnaire management endpoints:
 ...
 ```
 
+## Request & response
 
+Most endpoints can operate with JSON requests & responses. Simply provide `.json` at the end of the URL to be returned JSON, and provide `Content-Type: application/json` when using POST or PATCH with a JSON body.
 
-### Requests
+Note that while most endpoints support JSON responses, some do not have this support. Redirect responses are common for some actions, for which you'll receive a 302 redirect response and no JSON body.
 
+The best way to see what's expected is to look at the controller source code, located at [`app/controllers/`](https://github.com/codeRIT/hackathon_manager/tree/master/app/controllers). Here, you'll see how each endpoint is configured; this maps to the routes listed by `bin/rails routes`. For example:
 
+```ruby
+def show
+  respond_with(:manage, @questionnaire)
+end
+```
 
-Most endpoints can operate with JSON requests & responses. 
+* This "show" endpoint is the natural mapping for something like `GET /manage/questionnaires/1.json`
+* Because `respond_with` is used, it will return JSON when `.json` is used in the URL
 
