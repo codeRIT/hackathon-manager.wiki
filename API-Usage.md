@@ -65,3 +65,10 @@ end
 * This "show" endpoint is the natural mapping for something like `GET /manage/questionnaires/1.json`
 * Because `respond_with` is used, it will return JSON when `.json` is used in the URL
 
+# Authentication
+
+Authentication is implemented with OAauth 2, provided by the [Doorkeeper](https://github.com/doorkeeper-gem/doorkeeper) gem.
+
+An OAuth app should be created by an admin at https://apply.your-hackathon.com/oauth/applications. From there, you can implement a standard OAuth 2 flow.
+
+For Doorkeeper endpoints + docs, see https://github.com/doorkeeper-gem/doorkeeper/wiki/API-endpoint-descriptions-and-examples
