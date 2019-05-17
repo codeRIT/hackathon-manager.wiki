@@ -1,0 +1,58 @@
+Almost all of the functionality exposed to users can also be accessed as an API with OAuth credentials. This includes both public- and management-facing functionality.
+
+## Endpoints and response types
+
+**Please note:** HackathonManager's primary audience is the web interface. 
+
+While functionality may co-exist for both browser and API usage, API-style support might be a little rough around some edges. If you stumble upon something that works a little different than usual (e.g. returns HTML instead of JSON), open an issue and we can figure it out.
+
+### Endpoints
+
+Endpoints are shared with regular page controllers for browser-style functionality. This leverages Ruby on Rails routing (for a deep dive, see [Rails Routing from the Outside In](https://guides.rubyonrails.org/routing.html)). 
+
+For example, listing bus lists:
+* User-facing page: https://apply.brickhack.io/manage/bus_lists
+* API endpoint: https://apply.brickhack.io/manage/bus_lists.json
+
+Because Rails follows a standard CRUD-format, these endpoints become very REST-like.
+
+For example:
+* List all tags: `GET https://apply.brickhack.io/manage/trackable_tags.json`
+* View specific tag: `GET https://apply.brickhack.io/manage/trackable_tags/1.json`
+* Create tag: `POST https://apply.brickhack.io/manage/trackable_tags.json` (with a JSON body of parameters)
+* Update tag: `PATCH https://apply.brickhack.io/manage/trackable_tags/1.json` (with a JSON body of parameters)
+* Delete tag: `DELETE https://apply.brickhack.io/manage/trackable_tags/1.json`
+
+For a full list of endpoints, run `bin/rails routes` locally. This utility, provided by Ruby on Rails, lists all possible paths you can route too (along with their respective HTTP method). 
+
+Example for questionnaire management endpoints:
+
+```
+...
+                                              Prefix Verb     URI Pattern                                                                              Controller#Action
+                     datatable_manage_questionnaires POST     /manage/questionnaires/datatable(.:format)                                               manage/questionnaires#datatable
+                       check_in_manage_questionnaire PATCH    /manage/questionnaires/:id/check_in(.:format)                                            manage/questionnaires#check_in
+               convert_to_admin_manage_questionnaire PATCH    /manage/questionnaires/:id/convert_to_admin(.:format)                                    manage/questionnaires#convert_to_admin
+              update_acc_status_manage_questionnaire PATCH    /manage/questionnaires/:id/update_acc_status(.:format)                                   manage/questionnaires#update_acc_status
+                    bulk_apply_manage_questionnaires PATCH    /manage/questionnaires/bulk_apply(.:format)                                              manage/questionnaires#bulk_apply
+                 message_events_manage_questionnaire GET      /manage/questionnaires/:id/message_events(.:format)                                      manage/questionnaires#message_events
+                               manage_questionnaires GET      /manage/questionnaires(.:format)                                                         manage/questionnaires#index
+                                                     POST     /manage/questionnaires(.:format)                                                         manage/questionnaires#create
+                            new_manage_questionnaire GET      /manage/questionnaires/new(.:format)                                                     manage/questionnaires#new
+                           edit_manage_questionnaire GET      /manage/questionnaires/:id/edit(.:format)                                                manage/questionnaires#edit
+                                manage_questionnaire GET      /manage/questionnaires/:id(.:format)                                                     manage/questionnaires#show
+                                                     PATCH    /manage/questionnaires/:id(.:format)                                                     manage/questionnaires#update
+                                                     PUT      /manage/questionnaires/:id(.:format)                                                     manage/questionnaires#update
+                                                     DELETE   /manage/questionnaires/:id(.:format)                                                     manage/questionnaires#destroy
+                           datatable_manage_checkins POST     /manage/checkins/datatable(.:format)                                                     
+...
+```
+
+
+
+### Requests
+
+
+
+Most endpoints can operate with JSON requests & responses. 
+
