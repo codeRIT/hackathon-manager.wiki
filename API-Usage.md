@@ -73,6 +73,8 @@ An OAuth app should be created by an admin at https://apply.your-hackathon.com/o
 
 For Doorkeeper endpoints + docs, see https://github.com/doorkeeper-gem/doorkeeper/wiki/API-endpoint-descriptions-and-examples
 
+Once appropriate authentication credentials are retrieved, they should be provided on all API requests.
+
 ### Security note
 
 For a mobile- or front-end app, or any app that has API calls running on the client, you should **not** use an authorization flow involving the application secret; otherwise, you would be distributing the secret to the public, compromising the whitelist nature of controlling which apps may pose as your users.
