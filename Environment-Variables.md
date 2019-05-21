@@ -30,7 +30,7 @@ HM_DOMAIN_NAME=""
 HM_DOMAIN_PROTOCOL=""  # optional, https by default
 ```
 
-### Resumes
+### Resumes and S3
 
 Resumes are stored locally in development and on S3 in production.
 
@@ -39,6 +39,18 @@ AWS_BUCKET=""
 AWS_ACCESS_KEY_ID=""
 AWS_SECRET_ACCESS_KEY=""
 AWS_REGION=""
+```
+
+If you're using a third-party S3 provider, such as [Minio](https://min.io), also specify the custom endpoint.
+
+```bash
+AWS_ENDPOINT="https://your-provider.com"
+```
+
+If your provider only works with path-style buckets (`https://your-provider.com/bucket` instead of `https://bucket.your-provider.com`), enforce path-style usage:
+
+```bash
+S3_FORCE_PATH_STYLE=true
 ```
 
 ### E-mail
